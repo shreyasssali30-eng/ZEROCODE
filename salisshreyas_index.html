@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FestPass — Tech Fest Team Registration Calculator</title>
+    <meta
+      name="description"
+      content="Calculate team registration fees, event discounts, campus stay costs, and per-person totals for a college tech fest."
+    />
+    <meta property="og:title" content="FestPass — Tech Fest Team Registration Calculator" />
+    <meta
+      property="og:description"
+      content="Calculate team registration fees, event discounts, campus stay costs, and per-person totals for a college tech fest."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./salisshreyas_style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">FestPass</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#calculator" class="nav-link">Calculator</a>
+          <a href="#rates" class="nav-link">Fee Rates</a>
+          <a href="#discounts" class="nav-link">Discounts</a>
+          <a href="#stay" class="nav-link">Stay Rules</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#calculator" class="btn btn-primary-sm" id="header-cta">Start Estimate</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="container">
+          <p class="hero-kicker">
+            <span>College Tech Fest</span>
+            <span aria-hidden="true">·</span>
+            <span>Team Pass Estimator</span>
+          </p>
+          <h1 class="hero-title">Calculate your team's FestPass registration fee.</h1>
+          <p class="hero-subtitle">
+            Enter your team details below to see instant pricing for event entries, group and early
+            bird discounts, campus hostel stay, and per-person split.
+          </p>
+        </div>
+      </section>
+
+      <section id="calculator" class="calculator-section" aria-label="FestPass Fee Calculator">
+        <div class="container">
+          <div class="calculator-grid">
+            <form class="form-panel" id="festpass-form" novalidate>
+              <div class="panel-header">
+                <h2 class="panel-title">Team Configuration</h2>
+                <p class="panel-subtitle">All totals update automatically when inputs are valid.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="team-name" class="field-label">
+                  Team Name <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="team-name"
+                  name="teamName"
+                  class="text-input"
+                  placeholder="e.g., Binary Builders"
+                  maxlength="60"
+                  autocomplete="organization"
+                  required
+                  aria-describedby="team-name-feedback"
+                />
+                <p class="field-feedback" id="team-name-feedback" aria-live="polite"></p>
+              </div>
+
+              <div class="numeric-grid">
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="team-size" class="field-label">Team Size</label>
+                    <span class="range-hint">1 to 4 members</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="team-size"
+                    name="teamSize"
+                    class="text-input tabular-input"
+                    min="1"
+                    max="4"
+                    step="1"
+                    value="1"
+                    placeholder="Enter 1 to 4"
+                    inputmode="numeric"
+                    aria-describedby="team-size-feedback"
+                  />
+                  <p class="field-feedback" id="team-size-feedback" aria-live="polite">
+                    3+ members get 10% off events
+                  </p>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="event-count" class="field-label">Number of Events</label>
+                    <span class="range-hint">1 to 5 events</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="event-count"
+                    name="eventCount"
+                    class="text-input tabular-input"
+                    min="1"
+                    max="5"
+                    step="1"
+                    value="1"
+                    placeholder="Enter 1 to 5"
+                    inputmode="numeric"
+                    aria-describedby="event-count-feedback"
+                  />
+                  <p class="field-feedback" id="event-count-feedback" aria-live="polite">
+                    ₹150.00 per member, per event
+                  </p>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="stay-nights" class="field-label">Nights of Stay</label>
+                    <span class="range-hint">0 to 3 nights</span>
+                  </div>
+                  <input
+                    type="number"
+                    id="stay-nights"
+                    name="stayNights"
+                    class="text-input tabular-input"
+                    min="0"
+                    max="3"
+                    step="1"
+                    value="0"
+                    placeholder="Enter 0 to 3"
+                    inputmode="numeric"
+                    aria-describedby="stay-nights-feedback"
+                  />
+                  <p class="field-feedback" id="stay-nights-feedback" aria-live="polite">
+                    ₹300.00 per member, per night
+                  </p>
+                </div>
+              </div>
+
+              <fieldset class="field-group">
+                <legend class="field-label">Early Bird Registration</legend>
+                <div class="segmented-grid cols-2" role="radiogroup" aria-label="Early Bird Registration">
+                  <label class="segment-option">
+                    <input type="radio" name="earlyBird" value="no" checked />
+                    <span>No (Standard Rate)</span>
+                  </label>
+                  <label class="segment-option">
+                    <input type="radio" name="earlyBird" value="yes" />
+                    <span>Yes (+5% Event Discount)</span>
+                  </label>
+                </div>
+                <p class="field-feedback" id="early-bird-feedback" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+                <span class="reset-status" id="reset-status" aria-live="polite"></span>
+              </div>
+            </form>
+
+            <aside class="summary-panel" aria-label="Live Fee Breakdown">
+              <div class="summary-top">
+                <p class="summary-eyebrow">FestPass Summary</p>
+                <h2 class="summary-team-name is-empty" id="summary-team-name">
+                  Team name required
+                </h2>
+                <p class="summary-meta" id="summary-meta">
+                  Resolve input errors to view fee breakdown
+                </p>
+              </div>
+
+              <div class="summary-divider" role="separator"></div>
+
+              <div class="summary-error-state" id="summary-error-state" aria-live="polite">
+                <div class="error-banner-head">
+                  <svg
+                    class="note-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                      d="M9 5.5v4.25M9 12.25h.01"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>Unable to calculate FestPass</span>
+                </div>
+                <p class="error-banner-copy">
+                  Fix the highlighted errors to see your team's registration breakdown:
+                </p>
+                <ul class="error-summary-list" id="error-summary-list"></ul>
+              </div>
+
+              <div class="summary-results" id="summary-results" hidden>
+                <dl class="breakdown-list">
+                  <div class="breakdown-row">
+                    <dt>
+                      <span class="row-title">Event Fee</span>
+                      <span class="row-formula" id="event-formula">150 × 1 member × 1 event</span>
+                    </dt>
+                    <dd class="tabular-amount" id="out-event-fee">₹150.00</dd>
+                  </div>
+
+                  <div class="breakdown-row">
+                    <dt>
+                      <span class="row-title">Discount</span>
+                      <span class="row-formula" id="discount-formula">0% (None) on event fee</span>
+                    </dt>
+                    <dd class="tabular-amount discount-value" id="out-discount">₹0.00</dd>
+                  </div>
+
+                  <div class="breakdown-row">
+                    <dt>
+                      <span class="row-title">Stay Cost</span>
+                      <span class="row-formula" id="stay-formula">300 × 1 member × 0 nights</span>
+                    </dt>
+                    <dd class="tabular-amount" id="out-stay-cost">₹0.00</dd>
+                  </div>
+                </dl>
+
+                <div class="summary-divider" role="separator"></div>
+
+                <div class="totals-block">
+                  <div class="total-row">
+                    <span class="total-label">Total Payable</span>
+                    <strong class="total-amount tabular-amount" id="out-total">₹150.00</strong>
+                  </div>
+                  <div class="per-person-row">
+                    <span class="per-person-label">Per Person</span>
+                    <span class="per-person-amount tabular-amount" id="out-per-person">₹150.00</span>
+                  </div>
+                </div>
+
+                <div class="summary-note" id="summary-note">
+                  <svg
+                    class="note-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" />
+                    <path
+                      d="M8 7v4M8 5h.01"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span id="discount-tip-text">
+                    Discount applied: None (0%). Teams with 3+ members get 10% off event fees;
+                    Early Bird adds 5%.
+                  </span>
+                </div>
+
+                <div class="summary-actions">
+                  <button type="button" id="copy-btn" class="btn btn-copy">
+                    <svg
+                      class="btn-icon"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="6"
+                        y="6"
+                        width="9"
+                        height="9"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      />
+                      <path
+                        d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                      />
+                    </svg>
+                    <span id="copy-btn-label">Copy Summary</span>
+                  </button>
+                  <span class="copy-status" id="copy-status" aria-live="polite"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="rates" class="info-section">
+        <div class="container">
+          <h2 class="section-heading">Fee Structure</h2>
+          <div class="rates-grid">
+            <div class="rate-item">
+              <h3 class="rate-title">01. Event Participation</h3>
+              <p class="rate-formula">₹150.00 × Members × Events</p>
+              <p class="rate-copy">
+                Every team member registers for the selected number of competitions (1 to 5 events).
+              </p>
+            </div>
+            <div class="rate-item">
+              <h3 class="rate-title">02. Campus Stay</h3>
+              <p class="rate-formula">₹300.00 × Members × Nights</p>
+              <p class="rate-copy">
+                Optional hostel stay for 0 to 3 nights. Stay charges are fixed and excluded from
+                discounts.
+              </p>
+            </div>
+            <div class="rate-item">
+              <h3 class="rate-title">03. Per-Person Split</h3>
+              <p class="rate-formula">(Event Fee − Discount + Stay Cost) ÷ Members</p>
+              <p class="rate-copy">
+                Calculated automatically to two decimal places for straightforward team settlement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="discounts" class="info-section alt-surface">
+        <div class="container">
+          <h2 class="section-heading">Discount Eligibility</h2>
+          <div class="table-wrap">
+            <table class="rules-table">
+              <thead>
+                <tr>
+                  <th>Registration Tier</th>
+                  <th>Condition</th>
+                  <th class="num-col">Event Fee Discount</th>
+                  <th>Applies To</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Standard Solo or Duo</td>
+                  <td>1–2 members, Early Bird No</td>
+                  <td class="num-col tabular-amount">0%</td>
+                  <td>Event Fee only</td>
+                </tr>
+                <tr>
+                  <td>Early Bird Solo or Duo</td>
+                  <td>1–2 members, Early Bird Yes</td>
+                  <td class="num-col tabular-amount">5%</td>
+                  <td>Event Fee only</td>
+                </tr>
+                <tr>
+                  <td>Group Squad</td>
+                  <td>3–4 members, Early Bird No</td>
+                  <td class="num-col tabular-amount">10%</td>
+                  <td>Event Fee only</td>
+                </tr>
+                <tr>
+                  <td>Early Bird Group Squad</td>
+                  <td>3–4 members, Early Bird Yes</td>
+                  <td class="num-col tabular-amount">15%</td>
+                  <td>Event Fee only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="stay" class="info-section">
+        <div class="container">
+          <h2 class="section-heading">Stay &amp; Registration Guidelines</h2>
+          <div class="guidelines-grid">
+            <div class="guideline-block">
+              <h3 class="guideline-title">Team Name Requirement</h3>
+              <p class="guideline-copy">
+                Every team must provide a non-empty team name. Whitespace-only entries are treated as
+                invalid so your registration pass stays uniquely identifiable at check-in.
+              </p>
+            </div>
+            <div class="guideline-block">
+              <h3 class="guideline-title">Accommodation Nights</h3>
+              <p class="guideline-copy">
+                Choose between 0 nights (local commute) and up to 3 nights on campus. Accommodation
+                applies uniformly across all registered members of your team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">FestPass</span>
+        <span class="footer-copy">College Tech Fest Registration Calculator</span>
+        <a href="#calculator" class="footer-link">Back to Calculator</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./salisshreyas_script.js"></script>
+  </body>
+</html>

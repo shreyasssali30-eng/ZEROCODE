@@ -1,0 +1,6 @@
+{
+  "name": "FestPass",
+  "description": "Calculate team registration fees, event discounts, campus stay costs, and per-person totals for a college tech fest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
