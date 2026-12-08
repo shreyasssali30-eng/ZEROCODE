@@ -2,7 +2,7 @@
 
 A responsive, single-page web application built with vanilla HTML, CSS, and JavaScript to calculate registration and accommodation fees for a college tech fest.
 
-🔗 **Live Website:** [Add your live website link here]
+🔗 **Live Website:** festpass.ai.studio
 
 ---
 
