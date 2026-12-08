@@ -62,7 +62,7 @@ Before pushing to GitHub, replace `[your ID here]` with your actual student/proj
    ```
 2. Navigate to the project folder:
    ```bash
-   cd your-repo-name
+   cd ZEROCODE
    ```
 3. Open `[your ID here]_index.html` in any modern web browser.
 
